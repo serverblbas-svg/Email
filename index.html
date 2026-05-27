@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPTV Editor - زیادکردنی کەناڵ</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .editor-container {
+            width: 100%;
+            max-width: 500px;
+            background: #111;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #222;
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.05);
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            color: #00f2ff;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            color: #00f2ff;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="url"] {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+            transition: 0.2s;
+        }
+        input:focus {
+            border-color: #00f2ff;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+        }
+        /* ستایلی تایبەت بۆ بەشی بەرزکردنەوەی فایل */
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background: #1a1a1a;
+            border: 1px dashed #444;
+            border-radius: 6px;
+            color: #ccc;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        input[type="file"]::file-selector-button {
+            background: #0072ff;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0072ff 0%, #00f2ff 100%);
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.3);
+        }
+        .footer-text {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="editor-container">
+        <h1>🛠️ IPTV Editor</h1>
+        <p>ئەگەر خاوەنی کەناڵی تایبەت بە خۆتیت، زانیارییەکان لە خوارەوە بنووسە و وێنەی لۆگۆکەت باربکە؛ دوای پێداچوونەوە بۆتی زیاد دەکەم.</p>
+
+        <form id="channelForm">
+            <div class="form-group">
+                <label for="channelName">ناوی کەناڵ:</label>
+                <input type="text" id="channelName" placeholder="بۆ نموونە: Blbas TV" required>
+            </div>
+
+            <div class="form-group">
+                <label for="channelUrl">لینکی کەناڵ (M3U8 / MP4):</label>
+                <input type="url" id="channelUrl" placeholder="https://example.com/stream/chunks.m3u8" required>
+            </div>
+
+            <div class="form-group">
+                <label for="channelLogo">بارکردنی لۆگۆی کەناڵ (تەنها فۆرماتی PNG):</label>
+                <input type="file" id="channelLogo" accept="image/png">
+            </div>
+
+            <button type="submit" class="btn-submit">📤 ناردنی زانیارییەکان</button>
+        </form>
+
+        <div class="footer-text">پەرەپێدراوە لەلایەن سێرڤەری بڵباس</div>
+    </div>
+
+    <script>
+        document.getElementById('channelForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('channelName').value;
+            const url = document.getElementById('channelUrl').value;
+            const logoFile = document.getElementById('channelLogo').files[0];
+
+            const myEmail = "serverblbas@gmail.com";
+            const subject = encodeURIComponent("کەناڵێکی نوێ + لۆگۆی PNG - IPTV Editor");
+
+            // ئەگەر بەکارهێنەرەکە وێنەی دیاری کردبوو
+            if (logoFile) {
+                const reader = new FileReader();
+                reader.onloadend = function() {
+                    // وەرگرتنی کۆدی وێنەکە (Base64)
+                    const base64String = reader.result;
+                    
+                    const body = encodeURIComponent(
+                        `سڵاو کاک کەمال،\n\n` +
+                        `کەناڵێکی نوێ نێردراوە لەگەڵ لۆگۆکەی:\n\n` +
+                        `🔹 ناوی کەناڵ: ${name}\n` +
+                        `🔗 لینکی کەناڵ: ${url}\n\n` +
+                        `🖼️ کۆدی لۆگۆی PNG (کۆپی بکە و لە برۆوسەر بیخەرەوە بۆ بینینی وێنەکە):\n` +
+                        `${base64String}`
+                    );
+
+                    window.location.href = `mailto:${myEmail}?subject=${subject}&body=${body}`;
+                };
+                reader.readAsDataURL(logoFile);
+            } else {
+                // ئەگەر وێنەی لۆگۆی دانەنیا بوو
+                const body = encodeURIComponent(
+                    `سڵاو کاک کەمال،\n\n` +
+                    `کەناڵێکی نوێ بەبێ لۆگۆ نێردراوە:\n\n` +
+                    `🔹 ناوی کەناڵ: ${name}\n` +
+                    `🔗 لینکی کەناڵ: ${url}\n` +
+                    `🖼️ لۆگۆ: دیاری نەکراوە.`
+                );
+                window.location.href = `mailto:${myEmail}?subject=${subject}&body=${body}`;
+            }
+
+            // پاککردنەوەی فۆڕمەکە
+            document.getElementById('channelForm').reset();
+        });
+    </script>
+</body>
+</html>
